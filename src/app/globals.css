@@ -1,0 +1,148 @@
+@import "tailwindcss";
+
+@theme inline {
+  /* Luxury Arabian Desert Palette */
+  --color-canvas: #faf7f2;
+  --color-sand: #f2ece2;
+  --color-sand-dark: #e5dccd;
+  --color-charcoal: #141210;
+  --color-charcoal-soft: #1d1a16;
+  --color-ink: #1f1c18;
+  --color-muted: #5c544b;
+  --color-line: #e2d9c9;
+  --color-gold: #b9975b;
+  --color-gold-deep: #8f703b;
+  --color-gold-light: #d4b77a;
+  --color-sage: #2f5e4e;
+
+  /* Compatibility mappings for existing utility classes */
+  --color-spruce: #141210;
+  --color-spruce-light: #26221d;
+  --color-terracotta: #b9975b;
+  --color-terracotta-dark: #8f703b;
+  --color-ochre: #8f703b;
+
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-display: var(--font-inter), ui-sans-serif, system-ui, -apple-system, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: #faf7f2;
+  color: #1f1c18;
+}
+
+body {
+  background-color: #faf7f2;
+  color: #1f1c18;
+  font-family: var(--font-inter), ui-sans-serif, system-ui, -apple-system, sans-serif;
+  overflow-x: hidden;
+  -webkit-tap-highlight-color: transparent;
+}
+
+button,
+a {
+  touch-action: manipulation;
+}
+
+@media (max-width: 767px) {
+  input,
+  select,
+  textarea {
+    font-size: 16px !important;
+  }
+}
+
+.font-display {
+  font-family: var(--font-inter), ui-sans-serif, system-ui, -apple-system, sans-serif;
+  letter-spacing: -0.022em;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Editorial hairlines */
+.luxury-rule {
+  height: 1px;
+  background: #e2d9c9;
+}
+
+@media print {
+  header,
+  footer,
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #ffffff !important;
+  }
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-up {
+  animation: fadeUp 0.85s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes heroDrift {
+  from {
+    transform: scale(1.0);
+  }
+  to {
+    transform: scale(1.045);
+  }
+}
+
+.animate-hero-drift {
+  animation: heroDrift 22s ease-out both;
+}
+
+@keyframes modalIn {
+  from {
+    opacity: 0;
+    transform: scale(0.975);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.animate-modal-in {
+  animation: modalIn 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-fade-up,
+  .animate-hero-drift,
+  .animate-modal-in {
+    animation: none !important;
+  }
+  .reveal {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}
